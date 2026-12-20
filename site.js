@@ -1,5 +1,18 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => Array.from(document.querySelectorAll(selector))
+// Catat lokasi tombol saja, tanpa nomor, URL tujuan, atau isi pesan.
+function recordWhatsAppClick(placement){
+  if(typeof window.gtag==='function'){
+    window.gtag('event','whatsapp_click',{button_location:placement})
+  }
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="https://wa.me/"]')
+  if(!link)return
+  const placement=link.matches('.qr')?'qr':
+    link.closest('header')?'header':link.closest('section')?.id || 'lainnya'
+  recordWhatsAppClick(placement)
+})
 const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)')
 
 // Navigasi dan preferensi baca
@@ -202,6 +215,7 @@ $('form').onsubmit=e=>{
   if($('#period').value.trim())lines.push('Masa berlaku: '+$('#period').value.trim())
   lines.push('Mohon informasi syarat dan biaya penerbitannya. Terima kasih.')
   window.open('https://wa.me/6285664932903?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer')
+  recordWhatsAppClick('form_penawaran')
 }
 
 // Tampilkan setiap bagian sekali. Konten tetap terlihat jika observer tidak tersedia.
