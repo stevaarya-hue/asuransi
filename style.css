@@ -97,15 +97,15 @@ article a{margin-top:12px}
 #dokumen{background:var(--light)}
 label{font-weight:750;display:block;margin-bottom:7px}
 input,select{font:inherit;color:var(--ink);background:white;padding:12px;width:100%;border:1px solid #889bad;border-radius:6px}
-#stageInfo h3{margin:30px 0 8px;font-size:1.5rem}
+#stageInfo h3{margin:0 0 8px;font-size:1.5rem}
 #stageInfo p+p{margin-top:12px}
 .guide .btn{margin-top:24px}
 .paper{border-top:4px solid var(--red);background:white;padding:30px;box-shadow:0 6px 26px #182a490b}
 #checks{margin:18px 0}
 .completion{margin-top:14px;height:4px;border-radius:4px;background:var(--light);overflow:hidden}
 .completion:before{content:"";display:block;height:100%;transform-origin:left;transform:scaleX(var(--done,0));background:#107451}
-#checks label:has(:checked){color:#086543}
-#checks label{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:14px;padding:12px 0;margin:0;border-bottom:1px solid var(--line)}
+:is(#checks,#company-docs) label:has(:checked){color:#086543}
+:is(#checks,#company-docs) label{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:14px;padding:12px 0;margin:0;border-bottom:1px solid var(--line)}
 input[type=checkbox]{width:21px;height:21px;accent-color:#087452;flex:none}
 .paper .row:last-child{margin-top:22px;font-size:.93rem}
 .paper button{min-height:44px}
@@ -303,7 +303,7 @@ dialog h2{font-size:1.7rem}
   .btn:active,.controls>button:active,.close:active{transform:scale(.97)}
   .service-frame img{transition:opacity .36s ease,transform .65s var(--ease)}
   article.active button:after,details[open] summary:after{animation:turn .26s var(--ease)}
-  article.active div,details[open] p,#stageInfo>*,#checks label{
+  article.active div,details[open] p,#stageInfo>*,:is(#checks,#company-docs) label{
     animation:unfold .31s var(--ease) calc(var(--order,0)*34ms) backwards
   }
   @supports (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete){
@@ -316,8 +316,8 @@ dialog h2{font-size:1.7rem}
     @starting-style{article.active>div{height:0;opacity:0;padding-bottom:0}}
   }
   .completion:before{transition:transform .4s var(--ease)}
-  #checks label{transition:color .22s}
-  #checks input:checked{animation:tick .24s ease-out}
+  :is(#checks,#company-docs) label{transition:color .22s}
+  :is(#checks,#company-docs) input:checked{animation:tick .24s ease-out}
   dialog[open]{animation:panel .28s var(--ease)}
   dialog[open]::backdrop{animation:dim .22s ease-out}
   input:not([type=checkbox]),select{transition:box-shadow .22s,border-color .22s}
@@ -346,4 +346,73 @@ body main,#dokumen,.guide{display:block!important;background:white}
 .paper{box-shadow:none;margin-top:22px;padding:16px 0}
 #stage{appearance:none;border:none;padding:0}
 #stageInfo h3{margin:10px 0}
+}
+
+
+/* Panduan dan persyaratan */
+#company-docs{margin-top:30px}
+#company-docs p,.directory p,.reading h2+p,.reading h3+p{margin-top:10px}
+#company-docs small{margin-top:20px}
+.paper>.btn+.row{margin-top:30px}
+.directory{padding-bottom:76px}
+.directory p{max-width:66ch}
+.directory-links,.intro-grid,.reading{display:grid;gap:6%;grid-template-columns:1fr 1fr}
+.directory-links{margin-top:26px}
+.directory-links a,.related a{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:18px 0;font-size:1.08rem}
+.directory-links>div,.related h3{border-top:3px solid var(--ink)}
+.directory-links .ic,.related .ic,.reading li::marker{color:var(--red)}
+.intro{background:var(--light);padding:26px 0 54px}
+.crumb{color:var(--muted);font-size:.91rem;margin-bottom:30px}
+.crumb a{color:var(--ink);margin-right:6px;text-decoration:underline;text-underline-offset:4px}
+.intro-grid{align-items:center;grid-template-columns:1.25fr 1fr}
+.intro-grid h1{font-size:clamp(2.3rem,4.5vw,4.5rem);line-height:1.06}
+.intro-grid p{font-size:1.12rem;max-width:58ch;margin:20px 0 26px}
+.intro-grid img{width:100%;height:clamp(310px,28vw,460px);object-fit:cover;border-radius:4px}
+.reading{grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr);gap:8%;align-items:start}
+.reading section{margin-bottom:40px}
+.reading h2{font-size:clamp(1.65rem,2.25vw,2.2rem);margin-bottom:15px}
+.reading p,.reading li{font-size:1.08rem;line-height:1.8;overflow-wrap:anywhere}
+.reading .case{border-left:4px solid var(--red);background:var(--light);padding:24px}
+.reading .case h3{font-size:1.12rem}
+.reading ol,.reading ul{display:block;padding:0 0 0 1.45rem;margin:16px 0}
+.reading ol{list-style:decimal}
+.reading li{padding:6px 0 6px 4px}
+.reading li::marker{font-weight:800}
+#persiapan{box-shadow:0 6px 32px #182a491a}
+#persiapan h2{font-size:1.66rem}
+#persiapan li{font-size:1rem;line-height:1.6}
+#konsultasi .btn{margin-top:18px}
+.related h3{padding-top:20px}
+@media(max-width:840px){
+ .directory{padding-bottom:48px}
+ .directory-links,.intro-grid,.reading{grid-template-columns:minmax(0,1fr);gap:0}
+ .directory-links>div+div{border-top:none}
+ .directory-links a,.related a{font-size:1rem}
+ .intro{padding:20px 0 30px}
+ .intro-grid img{height:clamp(148px,42vw,270px);margin-top:28px}
+ .intro-grid p{font-size:1rem}
+ .reading p,.reading li{font-size:1rem}
+ .reading .case{padding:18px}
+ .detail .block{padding-block:38px}
+ .detail h1{overflow-wrap:anywhere}
+ #konsultasi .btn{padding-inline:14px}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ #dokumen .eyebrow,#stageInfo p,#stage,.completion,.paper>small{display:none}
+ #dokumen:before,#dokumen:after{margin:10px 0}
+ #dokumen .guide,#company-docs,#company-docs small,.paper,#checks{margin:10px 0}
+ #company-docs p{margin-top:2px}
+ #dokumen .guide label{padding:3px 0;font-size:10pt}
+ #dokumen .guide input{width:14px;height:14px}
+ #dokumen .paper{padding:0}
+ .detail main>.intro,.detail main>.reading{display:block!important;background:white;width:100%;padding:0}
+ .intro-grid img,.intro-grid .btn,.crumb,.reading a,.related{display:none}
+ .intro-grid{display:block}
+ .intro-grid h1{font-size:25pt}
+ .reading h2{font-size:16pt}
+ .reading section{break-inside:avoid;margin-bottom:14px}
+ .reading p,.reading li,.intro-grid p{font-size:10pt;line-height:1.5}
+ .reading li{padding-block:2px}
+ .reading:after{content:"Arya Steva    •    0856 6493 2903    •    stevaaryawork@gmail.com"}
 }

@@ -1,129 +1,3 @@
-const $ = selector => document.querySelector(selector)
-const all = selector => Array.from(document.querySelectorAll(selector))
-const measurementId='G-DXHN5BRZ1R'
-const consentKey='tmb-analytics-choice'
-const productionHosts=['tegarmandiribersaudara.com','www.tegarmandiribersaudara.com']
-let tracking=false
-function enableAnalytics(){
-  if(tracking)return
-  tracking=true
-  window['ga-disable-'+measurementId]=false
-  window.dataLayer=window.dataLayer||[]
-  window.gtag=function(){window.dataLayer.push(arguments)}
-  window.gtag('consent','default',{
-    analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'
-  })
-  window.gtag('js',new Date())
-  window.gtag('config',measurementId,{
-    allow_google_signals:false,allow_ad_personalization_signals:false,
-    page_location:location.origin+location.pathname,
-    page_referrer:document.referrer ? new URL(document.referrer).origin : ''
-  })
-  const script=document.createElement('script')
-  script.async=true
-  script.src='https://www.googletagmanager.com/gtag/js?id='+measurementId
-  document.head.append(script)
-}
-function setupPrivacy(){
-  if(location.protocol!=='https:' || !productionHosts.includes(location.hostname))return
-  const panel=$('#analytics-choice')
-  const settings=$('#privacy-settings')
-  $('.privacy-tools').hidden=false
-  let choice
-  try{choice=localStorage.getItem(consentKey)}catch{}
-  if(choice==='allow')enableAnalytics()
-  else if(choice!=='deny')panel.hidden=false
-  settings.onclick=()=>{
-    panel.hidden=false
-    $('#deny-analytics').focus()
-  }
-  function choose(next){
-    try{localStorage.setItem(consentKey,next)}catch{}
-    panel.hidden=true
-    if(next==='allow')enableAnalytics()
-    else if(tracking){
-      tracking=false
-      window['ga-disable-'+measurementId]=true
-      window.gtag('consent','update',{analytics_storage:'denied'})
-      for(const name of ['_ga','_ga_'+measurementId.slice(2)]){
-        document.cookie=name+'=; Max-Age=0; Path=/; Domain='+productionHosts[0]+'; Secure'
-      }
-    }
-  }
-  $('#allow-analytics').onclick=()=>choose('allow')
-  $('#deny-analytics').onclick=()=>choose('deny')
-  window.addEventListener('storage',event=>{
-    if(event.key===consentKey && event.newValue==='deny' && tracking)choose('deny')
-  })
-}
-setupPrivacy()
-// Catat lokasi tombol saja, tanpa nomor, URL tujuan, atau isi pesan.
-function recordWhatsAppClick(placement){
-  if(tracking && typeof window.gtag==='function'){
-    window.gtag('event','whatsapp_click',{button_location:placement})
-  }
-}
-document.addEventListener('click',event=>{
-  const link=event.target.closest('a[href^="https://wa.me/"]')
-  if(!link)return
-  const placement=link.matches('.qr')?'qr':
-    link.closest('header')?'header':link.closest('section')?.id || 'lainnya'
-  recordWhatsAppClick(placement)
-})
-const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)')
-
-// Navigasi dan preferensi baca
-const menu = $('#menu')
-const burger = $('#burger')
-function closeMenus(except) {
-  all('.drop button[aria-expanded]').forEach(b => {
-    if(b !== except) b.setAttribute('aria-expanded','false')
-  })
-  if(!except){
-    menu.classList.remove('open')
-    burger.setAttribute('aria-expanded','false')
-  }
-}
-burger.onclick = () => {
-  const open = !menu.classList.contains('open')
-  closeMenus()
-  menu.classList.toggle('open',open)
-  burger.setAttribute('aria-expanded',String(open))
-}
-all('.drop > button').forEach(button => button.onclick=()=>{
-  closeMenus(button)
-  button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'))
-})
-document.addEventListener('click',e=>{
-  if(!e.target.closest('#burger,.drop > button')) closeMenus()
-})
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){
-    const current=$('nav [aria-expanded=true]')
-    if(current){current.focus();current.setAttribute('aria-expanded','false')}
-    else if(menu.classList.contains('open')){closeMenus();burger.focus()}
-  }
-})
-const navSections=['#beranda','#layanan','#dokumen','#proses','#tentang','#faq','#kontak']
-function trackSection(){
-  let id=navSections.filter(id=>$(id).getBoundingClientRect().top<120).pop()
-  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2) id='#kontak'
-  const link=$('nav a[href="'+id+'"]')
-  const target=link?.closest('.drop')?.querySelector('button')||link
-  if(!target || target.hasAttribute('aria-current'))return
-  $('nav [aria-current]')?.removeAttribute('aria-current')
-  target.setAttribute('aria-current','location')
-}
-window.addEventListener('scroll',trackSection,{passive:true})
-trackSection()
-function setSize(large){
-  document.documentElement.classList.toggle('large',large)
-  all('.size button').forEach((b,n)=>b.setAttribute('aria-pressed',String(Boolean(n)===large)))
-  try{localStorage.setItem('tmb-large',String(large))}catch{}
-}
-all('.size button').forEach((b,n)=>b.onclick=()=>setSize(Boolean(n)))
-try{setSize(localStorage.getItem('tmb-large')==='true')}catch{}
-
 // Sorotan berubah hanya atas permintaan pembaca.
 let page=0
 function showSlide(n){
@@ -164,7 +38,6 @@ function service(n){
 }
 all('article button').forEach((b,i)=>b.onclick=()=>service(i))
 all('[data-service]').forEach(a=>a.onclick=()=>service(+a.dataset.service))
-all('article a').slice(0,2).forEach((a,i)=>a.onclick=()=>service(i))
 
 const stages=[
   ['Penawaran','Bid Bond','Jaminan ini menunjukkan kesanggupan peserta untuk menindaklanjuti penawaran jika memenangkan tender.','Cek tenggat pemasukan penawaran dan masa berlaku yang diminta panitia.','Undangan tender atau dokumen pengadaan','Ketentuan jaminan dan jadwal lelang'],
@@ -175,12 +48,13 @@ const stages=[
 const stage=$('#stage')
 const ticks=stages.map(()=>new Set())
 function progress(){
-  const count=all('#checks input:checked').length
-  const total=all('#checks input').length
+  const count=all('.guide input:checked').length
+  const total=all('.guide input').length
   $('#progress').textContent=count+' dari '+total+' siap'
   $('.completion').style.setProperty('--done',count/total)
 }
 function renderStage(){
+  if(stage.selectedIndex<0)stage.selectedIndex=0
   const idx=stage.selectedIndex
   const [name,term,description,tip,...files]=stages[idx]
   $('#stageInfo').innerHTML='<h3>Jaminan '+name+'</h3><p><i>'+term+'</i> · '+description+'</p><p>'+tip+'</p>'
@@ -203,6 +77,13 @@ function renderStage(){
   }
   progress()
 }
+const params=new URLSearchParams(location.search)
+const requestedStage=params.get('tahap')
+if(/^[0-3]$/.test(requestedStage)) stage.selectedIndex=Number(requestedStage)
+if(['bank','surety'].includes(params.get('produk'))){
+  service(params.get('produk')==='bank'?1:0)
+}
+$('#company-docs').onchange=progress
 stage.onchange=renderStage
 $('#product').onchange=()=>{
   const selected=$('#kind').selectedIndex
@@ -211,7 +92,11 @@ $('#product').onchange=()=>{
 }
 renderStage()
 $('#kind').selectedIndex=4
-$('#clear').onclick=()=>{ticks[stage.selectedIndex].clear();renderStage()}
+$('#clear').onclick=()=>{
+  ticks[stage.selectedIndex].clear()
+  all('#company-docs input').forEach(input=>input.checked=false)
+  renderStage()
+}
 $('#print').onclick=()=>window.print()
 
 function openPanel(id){
@@ -275,37 +160,4 @@ $('form').onsubmit=e=>{
   recordWhatsAppClick('form_penawaran')
 }
 
-// Tampilkan setiap bagian sekali. Konten tetap terlihat jika observer tidak tersedia.
-function revealSections(){
-  if(!motion.matches || !('IntersectionObserver' in window))return
-  const observer=new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-      if(!isIntersecting)continue
-      observer.unobserve(target)
-      if(target.matches(':focus-within') || !motion.matches)continue
-      target.classList.add('arriving')
-      target.addEventListener('animationend',function finish(event){
-        if(event.target!==target || event.animationName!=='rise')return
-        target.classList.remove('arriving')
-        target.removeEventListener('animationend',finish)
-      })
-    }
-  })
-  const groups=[
-    '#layanan .row','.services article','.service-frame',
-    '#dokumen .eyebrow, #dokumen h2','.guide > div',
-    '#proses h2','#proses li','#tentang .wrap > *',
-    '#faq > div:first-child','#faq details','#kontak .wrap > *','footer > *'
-  ]
-  for(const group of groups){
-    all(group).forEach((element,index)=>{
-      element.style.setProperty('--delay',Math.min(index,3)*65+'ms')
-      observer.observe(element)
-    })
-  }
-  motion.addEventListener('change',()=>{
-    observer.disconnect()
-    all('.arriving').forEach(el=>el.classList.remove('arriving'))
-  },{once:true})
-}
-revealSections()
+if(params.get('hitung')==='1')openPanel('hitung')
