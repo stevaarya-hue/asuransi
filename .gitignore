@@ -1,0 +1,14 @@
+.test/
+*.zip
+Pratinjau-*.png
+jakarta.png
+jembatan.png
+kontrak.png
+proyek.png
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+dist/
+Thumbs.db
+.DS_Store
