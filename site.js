@@ -1,8 +1,65 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => Array.from(document.querySelectorAll(selector))
+const measurementId='G-DXHN5BRZ1R'
+const consentKey='tmb-analytics-choice'
+const productionHosts=['tegarmandiribersaudara.com','www.tegarmandiribersaudara.com']
+let tracking=false
+function enableAnalytics(){
+  if(tracking)return
+  tracking=true
+  window['ga-disable-'+measurementId]=false
+  window.dataLayer=window.dataLayer||[]
+  window.gtag=function(){window.dataLayer.push(arguments)}
+  window.gtag('consent','default',{
+    analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'
+  })
+  window.gtag('js',new Date())
+  window.gtag('config',measurementId,{
+    allow_google_signals:false,allow_ad_personalization_signals:false,
+    page_location:location.origin+location.pathname,
+    page_referrer:document.referrer ? new URL(document.referrer).origin : ''
+  })
+  const script=document.createElement('script')
+  script.async=true
+  script.src='https://www.googletagmanager.com/gtag/js?id='+measurementId
+  document.head.append(script)
+}
+function setupPrivacy(){
+  if(location.protocol!=='https:' || !productionHosts.includes(location.hostname))return
+  const panel=$('#analytics-choice')
+  const settings=$('#privacy-settings')
+  $('.privacy-tools').hidden=false
+  let choice
+  try{choice=localStorage.getItem(consentKey)}catch{}
+  if(choice==='allow')enableAnalytics()
+  else if(choice!=='deny')panel.hidden=false
+  settings.onclick=()=>{
+    panel.hidden=false
+    $('#deny-analytics').focus()
+  }
+  function choose(next){
+    try{localStorage.setItem(consentKey,next)}catch{}
+    panel.hidden=true
+    if(next==='allow')enableAnalytics()
+    else if(tracking){
+      tracking=false
+      window['ga-disable-'+measurementId]=true
+      window.gtag('consent','update',{analytics_storage:'denied'})
+      for(const name of ['_ga','_ga_'+measurementId.slice(2)]){
+        document.cookie=name+'=; Max-Age=0; Path=/; Domain='+productionHosts[0]+'; Secure'
+      }
+    }
+  }
+  $('#allow-analytics').onclick=()=>choose('allow')
+  $('#deny-analytics').onclick=()=>choose('deny')
+  window.addEventListener('storage',event=>{
+    if(event.key===consentKey && event.newValue==='deny' && tracking)choose('deny')
+  })
+}
+setupPrivacy()
 // Catat lokasi tombol saja, tanpa nomor, URL tujuan, atau isi pesan.
 function recordWhatsAppClick(placement){
-  if(typeof window.gtag==='function'){
+  if(tracking && typeof window.gtag==='function'){
     window.gtag('event','whatsapp_click',{button_location:placement})
   }
 }
