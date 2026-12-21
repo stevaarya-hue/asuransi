@@ -1,5 +1,5 @@
-@font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800;font-display:swap}
-@font-face{font-family:Source;src:url(serif.ttf);font-weight:200 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Source;src:url(serif.woff2) format('woff2');font-weight:200 900;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#0e2850;--red:#c52430;--line:#d6dfe8;--muted:#495d72;--light:#f2f6fa;scroll-padding-top:84px}
 :root.large{font-size:120%}
@@ -415,4 +415,40 @@ body main,#dokumen,.guide{display:block!important;background:white}
  .reading p,.reading li,.intro-grid p{font-size:10pt;line-height:1.5}
  .reading li{padding-block:2px}
  .reading:after{content:"Arya Steva    •    0856 6493 2903    •    stevaaryawork@gmail.com"}
+}
+
+/* Navigasi dan alat pada panduan proyek */
+.jump{display:flex;gap:8px 28px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0}
+.jump a{padding:8px 0;font-size:.98rem}
+.jump+.reading{padding-top:44px}
+.reading p a,.sources a,.stage-index a,.choice a,.directory p a{display:inline;text-decoration:underline;text-underline-offset:.2em;color:var(--ink)}
+.reading a:not(.btn):hover,.directory p a:hover{color:var(--red)}
+.stage-index{margin:18px 0 0}
+.stage-index>div{padding:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid var(--line)}
+.stage-index dd{margin:0;color:var(--muted)}
+.scenario{padding:clamp(1.15rem,3vw,2.2rem);background:var(--light);border-top:3px solid var(--ink)}
+.scenario label{margin-top:15px}
+.scenario input[aria-invalid=true]{border-color:var(--red)}
+.scenario .sum{border-block:1px solid var(--line);padding:13px 0;margin-top:22px;font-weight:650}
+.scenario output{display:block;font-size:1.42rem;color:#086543;font-weight:800;overflow-wrap:anywhere}
+.scenario form:has([aria-invalid=true]) output{font-size:1rem;color:var(--red)}
+.scenario small{margin-top:8px}
+.reading aside,.reading>div{min-width:0}
+.reading details p{margin:0 0 22px}
+.sources{padding:22px 0 8px;border-top:1px solid var(--line)}
+.sources p,.sources h3{font-size:.96rem}
+.sources p+p{margin-top:12px}
+.choice h3{margin-bottom:.5em}
+@media(max-width:660px){
+ .jump{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+ .jump a{justify-content:flex-start;font-size:.92rem;min-height:44px}
+ .stage-index>div{grid-template-columns:1fr;gap:3px}
+ .jump+.reading{padding-top:28px}
+ .choice p,.sources p{overflow-wrap:anywhere}
+ .sources{margin-bottom:24px}
+}
+@media print{
+ .jump,.scenario button{display:none}
+ .reading .sources a,.reading p a,.reading .stage-index a{display:inline}
+ .scenario{padding:8px}
 }
