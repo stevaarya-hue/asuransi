@@ -470,7 +470,7 @@ body main,#dokumen,.guide{display:block!important;background:white}
 .lead-story small{margin-top:22px}
 .lead-story small a{text-decoration:underline;text-underline-offset:3px}
 .story .reading{padding-top:48px}
-.story .reading section p+p{margin-top:15px}
+.story .reading section p+p,.reading .glossary p+p{margin-top:15px}
 .story .case button,.share-tool{margin-top:16px}
 .story .sources li{font-size:1rem}
 .example-table{margin:20px 0 12px;width:100%;border-collapse:collapse;font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
