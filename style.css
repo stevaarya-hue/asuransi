@@ -452,3 +452,105 @@ body main,#dokumen,.guide{display:block!important;background:white}
  .reading .sources a,.reading p a,.reading .stage-index a{display:inline}
  .scenario{padding:8px}
 }
+
+/* Pusat bacaan dan lembar cek */
+.library [hidden]{display:none!important}
+.library .crumb{padding-top:28px}
+.resources{padding-top:72px}
+.resources .row{flex-wrap:wrap}
+.read-more{margin-bottom:34px}
+.feedback{background:var(--light)}
+.feedback .wrap{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-block:36px}
+.feedback h2{font-size:1.7rem;margin-bottom:10px}
+.feedback p{max-width:62ch}
+.feedback .textbtn{flex-shrink:0}
+.lead-story{padding-block:24px 36px;border-bottom:1px solid var(--line)}
+.lead-story h1{font-size:clamp(2.15rem,4vw,3.8rem);max-width:29ch;line-height:1.1}
+.lead-story p{margin:20px 0 0;font-size:1.16rem;max-width:70ch;line-height:1.74}
+.lead-story small{margin-top:22px}
+.lead-story small a{text-decoration:underline;text-underline-offset:3px}
+.story .reading{padding-top:48px}
+.story .reading section p+p{margin-top:15px}
+.story .case button,.share-tool{margin-top:16px}
+.story .sources li{font-size:1rem}
+.example-table{margin:20px 0 12px;width:100%;border-collapse:collapse;font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
+.example-table :is(td,th){padding:15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.example-table thead{color:white;background:var(--ink)}
+.example-table th{font-weight:800}
+.example-table td{color:var(--muted)}
+.example-table tbody tr:nth-child(odd){background:var(--light)}
+.example-table th:first-child{width:35%}
+.shelf{display:grid;grid-template-columns:1.6fr 1fr;gap:7%;align-items:center}
+.work-card{padding:30px;background:var(--light);border-top:3px solid var(--red)}
+.work-card h2{font-size:1.85rem}
+.work-card p{margin:12px 0 20px;font-size:1rem}
+.shelf-list{padding:30px 0 70px}
+.topics{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.topics button{border-bottom:3px solid transparent;min-height:46px;justify-content:start}
+.topics button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.topics small{margin-left:auto}
+.catalog{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%;margin:22px 0}
+.catalog li{position:relative;border-top:1px solid var(--line);padding:30px 42px 28px 0}
+.catalog li>small{font-weight:800;color:var(--red)}
+.catalog h2{margin:8px 0 10px;font-size:clamp(1.55rem,2vw,2.1rem);line-height:1.2}
+.catalog h2 a{font-weight:600;display:inline}
+.catalog a:after{content:"";position:absolute;inset:0}
+.catalog li>.arrow{position:absolute;top:36px;right:4px;color:var(--red);pointer-events:none}
+.catalog li:hover a{color:var(--red)}
+.worksheet{max-width:920px;padding-block:15px 72px}
+.worksheet h1{margin-bottom:18px}
+.worksheet p{max-width:75ch}
+.worksheet fieldset{margin:30px 0 0;border:0;background:var(--light);padding:12px 24px 20px;min-width:0}
+.worksheet legend{font-weight:800;font-size:1.28rem}
+.worksheet label{display:flex;gap:12px;font-weight:600;align-items:start;cursor:pointer;padding:11px 0;margin:0}
+.worksheet label+label{border-top:1px solid var(--line)}
+.worksheet label:has(:checked){color:#086543}
+.worksheet input{margin:2px 0}
+.check-result,.use-sheet{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:26px 0 12px}
+.check-result progress{accent-color:#107451;max-width:100%}
+.work-meta,.write-lines,.print-source{display:none}
+@media(max-width:900px){
+ .feedback .wrap{align-items:start;flex-direction:column}
+ .shelf{grid-template-columns:minmax(0,1fr);gap:22px}
+ .resources{padding-top:48px}
+}
+@media(max-width:720px){
+ .lead-story{padding:4px 0 28px}
+ .lead-story p{font-size:1.04rem}
+ .lead-story h1,.worksheet h1{overflow-wrap:anywhere;font-size:clamp(1.98rem,8vw,2.6rem)}
+ .lead-story small a{display:inline}
+ .library .crumb{font-size:.83rem;margin-bottom:20px}
+ .story .reading{padding-top:32px}
+ .story .sources{margin-bottom:0}
+ .example-table{font-size:.91rem}
+ .example-table :is(td,th){padding:10px 7px}
+ .work-card{padding:20px}
+ .catalog{grid-template-columns:minmax(0,1fr)}
+ .topics small{display:block;width:100%}
+ .topics{gap:8px 14px}
+ .topics button{font-size:.94rem}
+ .worksheet fieldset{padding-inline:14px}
+ .worksheet legend{font-size:1.1rem}
+ .check-result progress{width:100%}
+}
+@media print{
+ .detail main>.lead-story,.detail main>.shelf-list,.detail main>.worksheet{display:block!important;padding:0;width:100%}
+ .library .crumb,.library .work-card,.library .topics,.story .reading aside,.library button,.worksheet .use-sheet,.worksheet progress,.library .shelf-list>a{display:none!important}
+ .library .lead-story h1,.worksheet h1{font-size:21pt;max-width:none;margin:0 0 8px}
+ .library .lead-story p,.worksheet p,.worksheet label,.worksheet small{font-size:10pt;line-height:1.4}
+ .sheet .work-meta,.sheet .write-lines,.sheet .print-source{display:block;font-size:10pt;margin-top:14px}
+ .worksheet fieldset{margin:14px 0 0;padding:4px 0;background:white;break-inside:avoid}
+ .worksheet legend{font-size:12pt}
+ .worksheet label{padding:5px 0}
+ .worksheet input{width:15px;height:15px}
+ .worksheet .check-result{margin-block:10px}
+ .write-lines hr{margin:18px 0;border:0;border-bottom:1px solid var(--line)}
+ .write-lines{margin-bottom:12px}
+ .catalog{display:block}
+ .catalog li{padding-block:8px;break-inside:avoid}
+ .catalog h2{font-size:14pt}
+ .catalog li>.arrow{display:none}
+ .story .example-table thead{color:var(--ink)}
+ .story .example-table :is(td,th){font-size:10pt;padding:6px}
+ .story .reading{padding-top:12px}
+}

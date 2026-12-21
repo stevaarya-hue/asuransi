@@ -152,7 +152,7 @@ function revealSections(){
     }
   })
   const groups=[
-    '.directory > *','.directory-links > div','.intro-grid > *','.reading > div > section','.reading aside > *',
+    '.resources > *','.feedback .wrap','.lead-story > *','.catalog > li','.check-grid fieldset','.directory > *','.directory-links > div','.intro-grid > *','.reading > div > section','.reading aside > *',
     '#layanan .row','.services article','.service-frame',
     '#dokumen .eyebrow, #dokumen h2','.guide > div',
     '#proses h2','#proses li','#tentang .wrap > *',
