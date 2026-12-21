@@ -4,6 +4,18 @@ const measurementId='G-DXHN5BRZ1R'
 const consentKey='tmb-analytics-choice'
 const productionHosts=['tegarmandiribersaudara.com','www.tegarmandiribersaudara.com']
 let tracking=false
+// Hanya label tetap dari iklan TMB. Jangan kirim URL mentah, gclid atau input pengguna.
+function searchCampaign(){
+  const labels=['bank-garansi','surety-bond','tender','pelaksanaan','uang-muka','pemeliharaan']
+  const params=new URLSearchParams(location.search)
+  const label=labels.find(value=>value===params.get('utm_content'))
+  if(!label || params.get('utm_source')!=='google' || params.get('utm_medium')!=='cpc' ||
+     params.get('utm_campaign')!=='tmb_search_jabodetabek')return {}
+  return {
+    campaign_source:'google',campaign_medium:'cpc',
+    campaign_name:'tmb_search_jabodetabek',campaign_content:label
+  }
+}
 function enableAnalytics(){
   if(tracking)return
   tracking=true
@@ -15,6 +27,7 @@ function enableAnalytics(){
   })
   window.gtag('js',new Date())
   window.gtag('config',measurementId,{
+    ...searchCampaign(),
     allow_google_signals:false,allow_ad_personalization_signals:false,
     page_location:location.origin+location.pathname,
     page_referrer:document.referrer ? new URL(document.referrer).origin : ''
