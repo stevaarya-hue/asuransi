@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="serif.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +47,28 @@
         "latitude": -6.2955192,
         "longitude": 106.9952575
       },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday"
+          ],
+          "opens": "08:00",
+          "closes": "12:00"
+        }
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
@@ -192,15 +214,28 @@
 <a href="mailto:arya@tegarmandiribersaudara.com"><svg class="ic mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5h20v15H2zM2 5l10 8 10-8"/></svg><span>arya@tegarmandiribersaudara.com</span></a>
 </div>
 <div class="office-links"><a href="https://www.google.com/maps?cid=8128525933783913074" target="_blank" rel="noopener">Google Maps <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="Arya-Steva.vcf" download><svg class="ic save" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg> Simpan kontak</a></div>
+<div class="office-hours" id="jam-layanan">
+<h3>Jam layanan <span>WIB</span></h3>
+<dl>
+<div><dt>Senin–Jumat</dt><dd>08.00–17.00</dd></div>
+<div><dt>Sabtu</dt><dd>08.00–12.00</dd></div>
+<div><dt>Minggu</dt><dd>Tutup</dd></div>
+</dl>
+<p>Pengajuan Bank Garansi, Surety Bond, dan jaminan lainnya hanya kami proses Senin–Jumat pukul 08.00–17.00 WIB.</p>
+<p>Untuk pertemuan pada akhir pekan atau di luar jam layanan, buat janji melalui WhatsApp dan tunggu konfirmasi Arya sebelum berkunjung.</p>
+<a class="appointment" href="https://wa.me/6285664932903?text=Halo%2C%20Pak%20Arya.%20Saya%20ingin%20membuat%20janji%20konsultasi%20dengan%20TMB.%0ATopik%3A%0AUsulan%20hari%20dan%20tanggal%3A%0AJam%20%28WIB%29%3A%0AMohon%20konfirmasi%20ketersediaan%20waktunya.%20Terima%20kasih."><svg class="ic wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 17.1A10 10 0 1 1 7 20.7L2 22z M8 7q.9-.3 1.3.4l1 2.4q.2.5-.8 1.5-.5.4.1 1.1 1 1.6 3.2 2.6.6.3 1-.3l1-1.2q.3-.4.9-.1l2.3 1.1q.6.3.3 1.3c-.8 3.9-7 1.3-9.3-1.5S5.5 8 8 7"/></svg> Buat janji via WhatsApp</a>
+</div>
 </div>
 <div class="arya-card">
 <div class="arya-intro"><div><h3>Arya Steva</h3><p>Sales Marketing · PT Tegar Mandiri Bersaudara</p></div>
 <a class="qr" href="https://wa.me/6285664932903?text=Halo%2C%20Pak%20Arya.%20Saya%20ingin%20berkonsultasi%20tentang%20masa%20berlaku%20jaminan%20saat%20jadwal%20tender%20berubah.%20Mohon%20arahan%20untuk%20langkah%20awalnya.%20Terima%20kasih."><img loading="lazy" width="104" height="104" src="whatsapp.png" alt="Kode QR WhatsApp Arya"><small>Pindai untuk chat</small></a></div>
 <p class="cost-note">Jenis, nilai, masa berlaku jaminan, dan ketentuan penerbit menentukan biaya. Jika datanya belum lengkap, sebutkan tahap proyek Anda.</p>
+<p class="schedule-hint" hidden>Untuk konsultasi akhir pekan atau di luar jam layanan, kirim usulan waktu lewat WhatsApp. Janji berlaku setelah dikonfirmasi.</p>
 <div class="wa-options" role="group" aria-label="Pilih topik WhatsApp" hidden>
 <button type="button" aria-pressed="true" data-intent="estimasi">Estimasi biaya</button>
 <button type="button" aria-pressed="false" data-intent="dokumen">Cek dokumen</button>
 <button type="button" aria-pressed="false" data-intent="konsultasi">Konsultasi</button>
+<button type="button" aria-pressed="false" data-intent="janji">Janji temu</button>
 </div>
 <p class="wa-preview" aria-live="polite" hidden></p>
 <a class="btn green wa-main" href="https://wa.me/6285664932903?text=Halo%2C%20Pak%20Arya.%20Saya%20ingin%20berkonsultasi%20tentang%20masa%20berlaku%20jaminan%20saat%20jadwal%20tender%20berubah.%20Mohon%20informasi%20estimasi%20biaya%20dan%20dokumen%20yang%20perlu%20disiapkan.%20Terima%20kasih." data-greeting="Halo, Pak Arya. Saya ingin berkonsultasi tentang masa berlaku jaminan saat jadwal tender berubah."><svg class="ic wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 17.1A10 10 0 1 1 7 20.7L2 22z M8 7q.9-.3 1.3.4l1 2.4q.2.5-.8 1.5-.5.4.1 1.1 1 1.6 3.2 2.6.6.3 1-.3l1-1.2q.3-.4.9-.1l2.3 1.1q.6.3.3 1.3c-.8 3.9-7 1.3-9.3-1.5S5.5 8 8 7"/></svg> Hubungi Arya di WhatsApp <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -222,7 +257,7 @@
   <p>Kami memakai cookie Google Analytics untuk menghitung kunjungan serta klik telepon dan WhatsApp jika Anda setuju. <a href="https://policies.google.com/technologies/partner-sites?hl=id" target="_blank" rel="noopener noreferrer">Pelajari lebih lanjut</a></p>
   <div><button id="deny-analytics">Tolak</button><button id="allow-analytics">Izinkan</button></div>
 </aside>
-<script src="common.js?v=7"></script>
+<script src="common.js?v=8"></script>
 <script src="pustaka.js"></script>
 
 </body></html>

@@ -85,11 +85,20 @@ document.addEventListener('click',event=>{
   }
   const link=event.target.closest('a[href^="https://wa.me/"]')
   if(!link)return
-  const placement=link.matches('.wa-main')?'kontak_'+link.dataset.intent:
+  const placement=link.matches('.appointment')?'jam_layanan':link.matches('.wa-main')?'kontak_'+link.dataset.intent:
     link.matches('.qr')?'qr':
     link.closest('header')?'header':link.closest('section')?.id || 'lainnya'
   recordWhatsAppClick(placement)
 })
+
+function preferAppointment(date){
+  const parts=new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',hourCycle:'h23'
+  }).formatToParts(date)
+  const field=type=>parts.find(part=>part.type===type).value
+  const hour=Number(field('hour'))
+  return ['Sat','Sun'].includes(field('weekday')) || hour<8 || hour>=17
+}
 
 function setupConsultation(){
   const main=$('.wa-main')
@@ -101,10 +110,12 @@ function setupConsultation(){
     dokumen:'Mohon daftar dokumen dan petunjuk pengajuan untuk perusahaan kami.',
     konsultasi:'Bisa bantu menentukan pilihan yang sesuai dengan kebutuhan proyek kami?'
   }
+  const appointment=$('.appointment')
+  const appointmentText=appointment && new URL(appointment.href).searchParams.get('text')
   const buttons=all('.wa-options button')
   function selectTopic(button){
     const intent=button.dataset.intent
-    const message=main.dataset.greeting+' '+messages[intent]+' Terima kasih.'
+    const message=intent==='janji'?appointmentText:main.dataset.greeting+' '+messages[intent]+' Terima kasih.'
     buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
     main.dataset.intent=intent
     main.href='https://wa.me/6285664932903?text='+encodeURIComponent(message)
@@ -112,7 +123,10 @@ function setupConsultation(){
     if(!preview.hidden && motion.matches)preview.animate([{opacity:.65,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:200})
   }
   buttons.forEach(button=>button.onclick=()=>selectTopic(button))
-  selectTopic(buttons[0])
+  const slot=buttons.find(b=>b.dataset.intent==='janji')
+  const suggest=slot && appointmentText && preferAppointment(new Date())
+  if(suggest)$('.schedule-hint').hidden=false
+  selectTopic(suggest?slot:buttons[0])
   options.hidden=preview.hidden=false
 }
 setupConsultation()
