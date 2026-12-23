@@ -18,7 +18,7 @@ a:hover,button:hover,summary:hover{color:var(--red)}
 .wa{width:1.45em;height:1.45em;stroke-width:1.55}
 .wrap{width:min(88%,1272px);margin:auto}
 .block{padding-block:80px}
-.row,.bar .wrap,.size,nav,header .wrap,.actions,.controls,.dots,.quick,.numbers a{display:flex;align-items:center}
+.row,.bar .wrap,.size,nav,header .wrap,.actions,.controls,.dots,.quick{display:flex;align-items:center}
 .row,header .wrap{justify-content:space-between;gap:16px}
 .bar{background:var(--ink);color:white;font-size:.83rem}
 .bar .wrap{gap:26px;min-height:40px}
@@ -118,7 +118,7 @@ li h3{margin:14px 0 10px}
 #tentang .wrap{align-items:center}
 #tentang img{width:100%;mix-blend-mode:multiply}
 #tentang p,#faq p{margin-top:18px}
-#tentang a,#kontak .wrap>div:first-child a{margin-top:24px;text-decoration:underline;text-underline-offset:5px}
+#tentang a{margin-top:24px;text-decoration:underline;text-underline-offset:5px}
 #faq{grid-template-columns:35% 1fr}
 #faq .btn{margin-top:20px}
 summary{list-style:none;font-size:1.1rem}
@@ -130,8 +130,6 @@ summary::-webkit-details-marker{display:none}
 #kontak address{font-style:normal;font-size:.92rem;color:#e2e9f3;margin-top:14px}
 #kontak .eyebrow{color:white}
 #kontak .eyebrow:before{background:#ff5757}
-.numbers a{justify-content:start;padding:9px 0;font-weight:500}
-.numbers b{margin-left:auto}
 .qr{flex-direction:column}
 .qr img{width:126px;border-radius:5px}
 footer{padding:30px 0}
@@ -243,7 +241,6 @@ article div{padding-left:0}
 .paper h3{font-size:1.08rem}
 ol{grid-template-columns:1fr;gap:20px;margin-top:18px}
 li h3{margin:5px 0}
-.numbers a{flex-wrap:wrap;font-size:.94rem}
 dialog h2{font-size:1.7rem}
 }
 @media(max-width:400px){
@@ -252,7 +249,6 @@ dialog h2{font-size:1.7rem}
 .large .slide h1{font-size:2.35rem}
 .large .size{font-size:0}
 .large .size button{font-size:1rem}
-.numbers a{font-size:.81rem}
 }
 /* Gerakan mengikuti urutan baca. Posisi akhir selalu menjadi tampilan bawaan. */
 @keyframes rise{from{opacity:0;translate:0 16px}to{opacity:1;translate:none}}
@@ -553,4 +549,72 @@ body main,#dokumen,.guide{display:block!important;background:white}
  .story .example-table thead{color:var(--ink)}
  .story .example-table :is(td,th){font-size:10pt;padding:6px}
  .story .reading{padding-top:12px}
+}
+
+/* Layanan konsultasi */
+header .chat-head{border-radius:9px;box-shadow:0 3px 7px #0e513519;white-space:nowrap}
+#kontak .wrap{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:36px 6%;padding-block:64px 32px}
+#kontak .office-info{max-width:30rem}
+#kontak address{max-width:46ch;font-size:1rem;margin:18px 0 22px}
+#kontak .wrap .office-info a{margin:0;text-decoration:none;justify-content:flex-start;text-align:left;min-height:44px}
+#kontak .wrap .office-info a:hover,.other-contacts a:hover{text-decoration:underline}
+.contact-list{display:grid;gap:3px;overflow-wrap:anywhere}
+.contact-list a{min-width:0;gap:13px}
+.contact-list a:first-child{font-weight:500}
+.contact-list strong{font-size:1.19rem;display:block;font-weight:800;letter-spacing:.01em}
+.contact-list .ic,.office-links .ic{color:#98bddf}
+.office-links,.other-contacts{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap}
+.office-links{margin-top:16px;font-size:.92rem}
+.other-contacts{grid-column:1/-1;border-top:1px solid #ffffff45;padding-top:20px;font-size:.89rem;color:#d4e1f3}
+.other-contacts a{font-weight:600;min-height:44px;overflow-wrap:anywhere}
+.arya-card{background:white;border-radius:16px;min-width:0;padding:clamp(24px,2.45vw,38px);color:var(--ink);box-shadow:0 12px 28px #07193535}
+.arya-card h3{font:600 2rem/1.15 Source,Georgia,serif;letter-spacing:-.025em}
+#kontak .arya-card p,#kontak .arya-card small{color:var(--muted)}
+.arya-intro p{margin-top:4px;font-size:.9rem}
+.arya-intro>div{padding-top:4px}
+.arya-card .qr{gap:2px}
+.arya-card .qr img{width:104px;height:auto}
+#kontak .qr small{font-size:.78rem}
+.arya-card .cost-note{font-size:.95rem;margin:16px 0 20px}
+.wa-options:not([hidden]){display:flex;gap:8px;clear:both;flex-wrap:wrap}
+.wa-options button{border:1px solid #bdcedb;border-radius:24px;min-height:44px;padding:7px 15px;font-size:.87rem}
+.wa-options button:hover,.wa-options [aria-pressed=true]{border-color:#087051;color:#07583f;background:#eef9f3}
+.wa-options [aria-pressed=true]{box-shadow:inset 0 0 0 1px #087051}
+#kontak .wa-preview{margin-top:14px;padding:13px 16px;border-left:3px solid #2c916e;border-radius:0 10px 10px 0;background:#f4f8f9;color:#213c51;font-size:.95rem;line-height:1.55}
+#kontak .wa-main{clear:both;display:flex;width:100%;margin:18px 0 10px;border-radius:9px;min-height:54px;padding:14px 18px;gap:12px;text-decoration:none}
+.wa-main+small{text-align:center;font-size:.83rem}
+.safe-tip{margin-top:12px}
+@media(min-width:1101px){.arya-card .qr{position:absolute;right:0;top:0}.arya-intro{position:relative;min-height:60px}.arya-intro>div,.arya-card .cost-note{padding-right:122px}.arya-card .cost-note{min-height:68px}}
+@media(max-width:1100px){#kontak .wrap{column-gap:4%}.wa-options button{padding-inline:12px}}
+@media(max-width:900px){
+  #kontak .wrap{grid-template-columns:1fr;gap:28px;padding-block:42px 20px;max-width:645px}
+  .arya-card{grid-row:1}
+  .other-contacts{display:grid;gap:0;justify-items:start}
+}
+@media(max-width:720px){
+  .office-links{gap:2px 16px}
+  #kontak .arya-card{padding:22px 18px}
+  .wa-options button{flex:auto;font-size:.83rem;padding:6px 11px}
+  #kontak .wa-main{font-size:.93rem;padding:12px;gap:8px}
+  .contact-list{font-size:.9rem}
+  .bar .wrap{gap:5px}
+  .bar .wrap>a:first-child{gap:5px}
+}
+@media(min-width:385px) and (max-width:720px){
+  header .chat-head,.large header .chat-head{width:auto;padding:0 10px;gap:6px}
+  .chat-head span{font-size:13px}
+  .chat-head .wa{width:20px;height:20px}
+}
+@media(max-width:520px){
+  .bar .size{font-size:0}
+  .bar .size button{font-size:1rem}
+  .bar .size button:last-child{font-size:1.1rem}
+  .wa-main .arrow{display:none}
+}
+@media(min-width:390px) and (max-width:520px){
+  :root:not(.large) .bar .size{font-size:.74rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .wa-main .arrow{transition:transform .2s}
+  .wa-main:hover .arrow{transform:translateX(4px)}
 }

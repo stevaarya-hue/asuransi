@@ -6,7 +6,9 @@ ORG:PT Tegar Mandiri Bersaudara
 TITLE:Sales Marketing
 TEL;TYPE=CELL,VOICE,PREF:+6285664932903
 TEL;TYPE=CELL:+6282176553743
-EMAIL;TYPE=WORK:stevaaryawork@gmail.com
+TEL;TYPE=WORK,VOICE:+622189090276
+EMAIL;TYPE=WORK,PREF:arya@tegarmandiribersaudara.com
+EMAIL;TYPE=INTERNET:stevaaryawork@gmail.com
 ADR;TYPE=WORK:;;Jl. Kemuning Raya No. 19 Blok F\, Perumahan Bojong
   Menteng Indah\, Bojong Menteng\, Rawalumbu;Kota Bekasi;Jawa Barat;17117;
  Indonesia

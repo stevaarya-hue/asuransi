@@ -151,11 +151,11 @@ $('#use').onclick=()=>{
 }
 $('form').onsubmit=e=>{
   e.preventDefault()
-  const lines=['Halo Arya, saya ingin meminta penawaran jaminan proyek.','Bentuk jaminan: '+$('#product').value,'Jenis jaminan: '+$('#kind').value]
+  const lines=['Halo, Pak Arya. Saya ingin meminta penawaran jaminan proyek.','Bentuk jaminan: '+$('#product').value,'Jenis jaminan: '+$('#kind').value]
   if($('#project').value.trim())lines.push('Pekerjaan: '+$('#project').value.trim())
   if($('#nominal').value)lines.push('Nilai jaminan: Rp '+fmt.format(+money($('#nominal'))))
   if($('#period').value.trim())lines.push('Masa berlaku: '+$('#period').value.trim())
-  lines.push('Mohon informasi syarat dan biaya penerbitannya. Terima kasih.')
+  lines.push('Mohon rincian premi atau provisi, biaya administrasi bila ada, syarat agunan, dan dokumen yang diperlukan. Terima kasih.')
   window.open('https://wa.me/6285664932903?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer')
   recordWhatsAppClick('form_penawaran')
 }

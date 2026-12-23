@@ -77,12 +77,42 @@ function recordWhatsAppClick(placement){
   }
 }
 document.addEventListener('click',event=>{
+  if(event.target.closest('a[href="tel:+622189090276"]') && tracking && window.gtag){
+    window.gtag('event','office_phone_click',{button_location:event.target.closest('.bar')?'top':'kontak'})
+  }
   const link=event.target.closest('a[href^="https://wa.me/"]')
   if(!link)return
-  const placement=link.matches('.qr')?'qr':
+  const placement=link.matches('.wa-main')?'kontak_'+link.dataset.intent:
+    link.matches('.qr')?'qr':
     link.closest('header')?'header':link.closest('section')?.id || 'lainnya'
   recordWhatsAppClick(placement)
 })
+
+function setupConsultation(){
+  const main=$('.wa-main')
+  if(!main)return
+  const options=$('.wa-options')
+  const preview=$('.wa-preview')
+  const messages={
+    estimasi:'Mohon informasi estimasi biaya dan dokumen yang perlu disiapkan.',
+    dokumen:'Mohon daftar dokumen dan petunjuk pengajuan untuk perusahaan kami.',
+    konsultasi:'Bisa bantu menentukan pilihan yang sesuai dengan kebutuhan proyek kami?'
+  }
+  const buttons=all('.wa-options button')
+  function selectTopic(button){
+    const intent=button.dataset.intent
+    const message=main.dataset.greeting+' '+messages[intent]+' Terima kasih.'
+    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+    main.dataset.intent=intent
+    main.href='https://wa.me/6285664932903?text='+encodeURIComponent(message)
+    preview.textContent=message
+    if(!preview.hidden && motion.matches)preview.animate([{opacity:.65,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:200})
+  }
+  buttons.forEach(button=>button.onclick=()=>selectTopic(button))
+  selectTopic(buttons[0])
+  options.hidden=preview.hidden=false
+}
+setupConsultation()
 const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)')
 
 // Navigasi dan preferensi baca
