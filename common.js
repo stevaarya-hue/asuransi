@@ -77,8 +77,11 @@ function recordWhatsAppClick(placement){
   }
 }
 document.addEventListener('click',event=>{
-  if(event.target.closest('a[href="tel:+622189090276"]') && tracking && window.gtag){
-    window.gtag('event','office_phone_click',{button_location:event.target.closest('.bar')?'top':'kontak'})
+  const call=event.target.closest('a[href^="tel:"]')
+  if(call && tracking && window.gtag){
+    const placement=call.closest('.bar')?'top':call.closest('.arya-card')?'profil_arya':'kontak'
+    if(call.href==='tel:+6285664932903')window.gtag('event','phone_click',{button_location:placement})
+    if(call.href==='tel:+622189090276')window.gtag('event','office_phone_click',{button_location:placement})
   }
   const link=event.target.closest('a[href^="https://wa.me/"]')
   if(!link)return

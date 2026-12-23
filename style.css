@@ -563,10 +563,12 @@ header .chat-head{border-radius:9px;box-shadow:0 3px 7px #0e513519;white-space:n
 .contact-list a:first-child{font-weight:500}
 .contact-list strong{font-size:1.19rem;display:block;font-weight:800;letter-spacing:.01em}
 .contact-list .ic,.office-links .ic{color:#98bddf}
-.office-links,.other-contacts{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap}
+.office-links,.other-contacts{align-items:center;gap:4px 24px}
+.office-links{display:flex;flex-wrap:wrap}
 .office-links{margin-top:16px;font-size:.92rem}
-.other-contacts{grid-column:1/-1;border-top:1px solid #ffffff45;padding-top:20px;font-size:.89rem;color:#d4e1f3}
-.other-contacts a{font-weight:600;min-height:44px;overflow-wrap:anywhere}
+.other-contacts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;grid-column:1/-1;border-top:1px solid #ffffff45;padding-top:20px;font-size:.89rem;color:#d4e1f3}
+.other-contacts strong{grid-column:1/-1}
+.other-contacts a{justify-content:flex-start;font-weight:600;min-height:44px;overflow-wrap:anywhere}
 .arya-card{background:white;border-radius:16px;min-width:0;padding:clamp(24px,2.45vw,38px);color:var(--ink);box-shadow:0 12px 28px #07193535}
 .arya-card h3{font:600 2rem/1.15 Source,Georgia,serif;letter-spacing:-.025em}
 #kontak .arya-card p,#kontak .arya-card small{color:var(--muted)}
@@ -583,13 +585,17 @@ header .chat-head{border-radius:9px;box-shadow:0 3px 7px #0e513519;white-space:n
 #kontak .wa-preview{margin-top:14px;padding:13px 16px;border-left:3px solid #2c916e;border-radius:0 10px 10px 0;background:#f4f8f9;color:#213c51;font-size:.95rem;line-height:1.55}
 #kontak .wa-main{clear:both;display:flex;width:100%;margin:18px 0 10px;border-radius:9px;min-height:54px;padding:14px 18px;gap:12px;text-decoration:none}
 .wa-main+small{text-align:center;font-size:.83rem}
+#kontak .call-arya{display:flex;min-height:48px;margin-top:14px;padding:8px;border:1px solid #afc2d5;border-radius:9px;color:var(--ink);font-size:.95rem}
+#kontak .call-arya:hover{color:var(--ink);background:var(--light);text-decoration:none;border-color:var(--ink)}
+@media(max-width:1160px){.other-contacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1161px) and (max-width:1450px){.large .other-contacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .safe-tip{margin-top:12px}
 @media(min-width:1101px){.arya-card .qr{position:absolute;right:0;top:0}.arya-intro{position:relative;min-height:60px}.arya-intro>div,.arya-card .cost-note{padding-right:122px}.arya-card .cost-note{min-height:68px}}
 @media(max-width:1100px){#kontak .wrap{column-gap:4%}.wa-options button{padding-inline:12px}}
 @media(max-width:900px){
   #kontak .wrap{grid-template-columns:1fr;gap:28px;padding-block:42px 20px;max-width:645px}
   .arya-card{grid-row:1}
-  .other-contacts{display:grid;gap:0;justify-items:start}
+  .other-contacts{grid-template-columns:1fr;gap:0;justify-items:start}
 }
 @media(max-width:720px){
   .office-links{gap:2px 16px}
