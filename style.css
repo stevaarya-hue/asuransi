@@ -639,3 +639,68 @@ header .chat-head{border-radius:9px;box-shadow:0 3px 7px #0e513519;white-space:n
 .wa-main[data-intent="janji"] ~ .call-arya{font-weight:600}
 .wa-preview{white-space:pre-line}
 @media(min-width:901px){#kontak .wrap{align-items:start}}
+
+/* Waktu layanan, daftar penerbit dan kontak kantor */
+.timing{background:#f2f6fa;border-block:1px solid var(--line)}
+.timing .wrap{padding-block:48px;display:grid;grid-template-columns:1fr 1.45fr;align-items:center;gap:26px}
+.timing h2,.issuers h2{font-size:clamp(2rem,3vw,2.8rem)}
+.timing dl{display:grid;grid-template-columns:1fr 1.15fr;margin:0}
+.timing dl div{border-left:1px solid #b8cbdb;padding-left:clamp(18px,3vw,50px)}
+.timing dt{display:flex;align-items:center;gap:9px;font-weight:750}
+.timing .ic{color:var(--red)}
+.timing dd{font:600 clamp(1.45rem,2.1vw,2rem)/1.25 Source,serif;margin:8px 0 0}
+.timing p{grid-column:1/-1;padding-top:20px;border-top:1px solid #cddae6;font-size:.96rem}
+details p a[target="_blank"]{display:inline;text-decoration:underline;text-underline-offset:3px}
+.issuers{padding:clamp(42px,5vw,76px) 0;background:white;text-align:center}
+.issuers .wrap{max-width:1120px}
+.issuers .eyebrow{justify-content:center;margin-bottom:12px}
+.issuers .eyebrow:after{content:"";width:38px;height:2px;background:currentColor}
+.issuers p{margin:12px auto 32px;max-width:720px;font-size:.97rem;text-wrap:balance}
+.issuers ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0 0;padding:0}
+.issuers a{border:1px solid #d8e1eb;border-radius:10px;height:clamp(86px,7vw,104px);width:100%;transition:box-shadow .2s,border-color .2s}
+.issuers a:hover,.issuers a:focus-visible{border-color:#849ebc;box-shadow:0 5px 18px #12335e12}
+.issuers img{display:block;width:70%;height:53%;max-width:155px;object-fit:contain}
+.issuers img:is([src*="jtrust"],[src*="askrindo"],[src*="asei"],[src*="kb."]){width:84%;max-width:190px}
+.issuers img:is([src*="jasindo"],[src*="aca."],[src*="binagriya"]){height:67%}
+.issuers a[href*="jamkrindosyariah"]{background:#123562;border-color:#123562}
+.tmb-end{background:#0b1a30;color:white;padding:0;font-size:.92rem}
+.tmb-cols{display:grid;grid-template-columns:.96fr 1.1fr 1.1fr;gap:5%;padding-block:52px 38px}
+.tmb-cols>div{min-width:0}
+.tmb-cols h3{font-size:1.14rem;font-weight:750;margin-bottom:17px}
+.tmb-sign>a:first-child{background:white;padding:12px 16px;border-radius:9px}
+.tmb-sign img{display:block;height:auto}
+.tmb-sign h3{margin:19px 0 3px}
+.tmb-end :is(p,address,.tmb-info a,.tmb-bottom){color:#cedced;font-weight:500}
+.tmb-info a,.tmb-info address{display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;font-style:normal;margin-top:10px;width:fit-content;overflow-wrap:anywhere}
+.tmb-info .ic{color:#91b9e4;margin-top:.2em;width:1.15em;height:1.15em}
+.tmb-map iframe{border:0;width:100%;display:block;background:white;border-radius:9px;margin-bottom:11px}
+.tmb-end a:hover,.tmb-end~.privacy-tools button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.tmb-end .tmb-chat{background:#147754;color:white;min-height:46px;padding:10px 18px;border-radius:8px;margin-top:20px}
+.tmb-end .tmb-chat:hover{background:#095e40}
+.tmb-bottom{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid #ffffff30;gap:16px 32px;padding-block:24px;font-size:.85rem}
+.tmb-bottom span{margin-right:auto}
+.tmb-end~.privacy-tools{width:100%;background:#0b1a30;color:#c9d9e8}
+@media(max-width:1050px){
+ .timing .wrap{grid-template-columns:1fr}
+ .timing dl div:first-child{padding:0;border:none}
+ .tmb-cols{grid-template-columns:1fr 1.2fr;gap:32px}
+ .tmb-map{grid-column:1/-1}
+ .issuers ul{gap:10px;margin-top:10px}
+}
+@media(max-width:700px){
+ .issuers ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .issuers a{height:76px}
+ .issuers img{max-width:115px}
+ .issuers .eyebrow:after{width:24px}
+ .issuers p{font-size:.9rem;margin-bottom:24px}
+ .timing .wrap,.tmb-cols{padding-block:36px}
+ .timing dl{gap:12px;grid-template-columns:1fr 1fr}
+ .timing dl div{padding-left:12px}
+ .timing dt{font-size:.86rem;gap:6px;line-height:1.3}
+ .timing dd{font-size:1.35rem}
+ .tmb-cols{grid-template-columns:minmax(0,1fr)}
+ .tmb-cols>div+div{padding-top:24px;border-top:1px solid #ffffff30}
+ .tmb-bottom{gap:16px 24px}
+ .tmb-bottom span{width:100%}
+}
+@media print{.issuers,.tmb-end,.tmb-end~.privacy-tools{display:none}}
